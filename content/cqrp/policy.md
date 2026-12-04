@@ -5,6 +5,9 @@ title: Chrome Quantum-resistant Root Program Policy, Version 1.0.0
 
 ## Last updated: 2026-12-04
 
+>[!IMPORTANT]
+>Chrome is accelerating its deployment of Merkle Tree Certificates (MTCs) in response to the increased urgency of moving to post-quantum cryptography. The requirements in this policy remain the standard the Chrome Quantum-resistant Root Program (CQRP) expects operators to meet. To bring quantum-resistant authentication to Chrome users sooner, the CQRP may phase in specific requirements of this policy rather than applying them in full from the outset. Any phase-in will be narrow, limited in duration, and published alongside this policy. The CQRP will set compensating controls that remain in place until the requirement applies in full.
+
 ## Table of Contents
 
 - [Introduction](#introduction)
