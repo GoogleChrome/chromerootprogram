@@ -28,6 +28,11 @@ Organizations currently operating either traditional root CAs or CT logs include
 
 Chrome will begin processing requests starting July 31, 2026, and aim to include these cosigner keys in the test root store within two weeks of reviewing the request. We will follow up on the issue tracker once the root store has been updated.
 
+### Do any test issuers allow the public to obtain experimental MTCs?
+Yes. The following test issuers offer experimental MTCs to the public. We will grow this list as more resources become available.
+
+- TrustAsia: [https://acme.mtc-staging.trustasia.com/acme/v2/service](https://acme.mtc-staging.trustasia.com/acme/v2/service)
+
 ### How do I enable the testing root store in Chrome?
 The testing root store is only supported in Chrome 152 or later (currently Chrome Canary).
 
