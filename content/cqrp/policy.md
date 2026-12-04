@@ -5,8 +5,8 @@ title: Chrome Quantum-resistant Root Program Policy, Version 1.0.0
 
 ## Last updated: 2026-12-04
 
->[!IMPORTANT]
->Chrome is accelerating its deployment of Merkle Tree Certificates (MTCs) in response to the increased urgency of moving to post-quantum cryptography. The requirements in this policy remain the standard the Chrome Quantum-resistant Root Program (CQRP) expects operators to meet. To bring quantum-resistant authentication to Chrome users sooner, the CQRP may phase in specific requirements of this policy rather than applying them in full from the outset. Any phase-in will be narrow, limited in duration, and published alongside this policy. The CQRP will set compensating controls that remain in place until the requirement applies in full.
+> [!IMPORTANT]
+> Chrome is accelerating its deployment of Merkle Tree Certificates (MTCs) in response to the increased urgency of moving to post-quantum cryptography. The requirements in this policy remain the standard the Chrome Quantum-resistant Root Program (CQRP) expects operators to meet. To bring quantum-resistant authentication to Chrome users sooner, the CQRP may phase in specific requirements of this policy rather than applying them in full from the outset. Any phase-in will be narrow, limited in duration, and published alongside this policy. The CQRP will set compensating controls that remain in place until each requirement applies in full.
 
 ## Table of Contents
 
@@ -71,7 +71,7 @@ title: Chrome Quantum-resistant Root Program Policy, Version 1.0.0
 
 The Chrome Quantum-resistant Root Program (CQRP) establishes the minimum requirements for [Merkle Tree Certificate](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-09) Certification Authorities (referred to as "MTC CAs") to be trusted by default in Chrome.
 
-As [announced](https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html) in February 2026, Chrome will not add traditional X.509 certificates containing post-quantum cryptography to the Chrome Root Store. Instead, the Chrome Quantum-resistant Root Store (CQRS) relies entirely on MTC CAs to decouple connection security strength from TLS handshake payload size while integrating transparency directly into the issuance process.
+As [announced](https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/) in February 2026, Chrome will not add traditional X.509 certificates containing post-quantum cryptography to the Chrome Root Store. Instead, the Chrome Quantum-resistant Root Store (CQRS) relies entirely on MTC CAs to decouple connection security strength from TLS handshake payload size while integrating transparency directly into the issuance process.
 
 This policy does not apply to or impact CAs that are not trusted by default in Chrome and only issue certificates to an enterprise organization (sometimes called "enterprise," "private," or "locally trusted" CAs used for internal resources like corporate intranet sites or applications that do not directly interact with external users of the public Internet). For private PKI use cases, Chrome [supports](https://chromestatus.com/feature/5174590524489728) traditional X.509 certificates and trust anchors using ML-DSA in TLS 1.3 as of Chrome 150.
 
@@ -309,7 +309,7 @@ The subsections below detail the profile requirements for MTC CA Cosigner Certif
 
 ##### 2.4.3.1. MTC CA Cosigner Certificate Profile
 
-MTC CA Cosigner Certificates MUST conform to the MTC CA Certificate Profile defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-09) and the mtc-tlog [specification](https://c2sp.org/mtc-tlog@v0.2.0). MTC CA Operators are exempt from the signature algorithm and key size restrictions specified in Section 6.1.5 ("Key Sizes and Algorithms") and Section 7.1.3 ("Algorithm Identifiers") of the Baseline Requirements when using the ML-DSA ([RFC 9881](https://www.rfc-editor.org/info/rfc9881)) keys permitted by this policy.
+MTC CA Cosigner Certificates MUST conform to the MTC CA Certificate Profile defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-09) and the mtc-tlog [specification](https://c2sp.org/mtc-tlog@v0.2.0). MTC CA Operators are exempt from the signature algorithm and key size restrictions specified in Section 6.1.5 ("Key sizes") and Section 7.1.3 ("Algorithm object identifiers") of the Baseline Requirements when using the ML-DSA ([RFC 9881](https://www.rfc-editor.org/info/rfc9881)) keys permitted by this policy.
 
 In addition to the above listed specifications, these certificates MUST adhere to the following cryptographic constraints:
 
@@ -369,7 +369,7 @@ Except as modified above or where specified in the tables below, Subscriber cert
           <li>ML-DSA-87 (OID: <code>2.16.840.1.101.3.4.3.19</code>).</li>
         </ul>
         <p>Consistent with Section 2.4.3.1. (“MTC CA Cosigner Certificate Profile”), the parameters for ML-DSA keys MUST be absent, and HashML-DSA MUST NOT be used.</p>
-        <p>When encoded, the <code>AlgorithmIdentifier</code> for these keys MUST be byte-for-byte identical with the hex-encoded bytes defined in Section 2.4.3.1. (“MTC CA Cosigner Certificate Profile”) of this policy:</p>
+        <p>When encoded, the <code>AlgorithmIdentifier</code> for these keys MUST be byte-for-byte identical with the hex-encoded bytes:</p>
         <ul>
           <li>For ML-DSA-44: <code>300b0609608648016503040311</code></li>
           <li>For ML-DSA-65: <code>300b0609608648016503040312</code></li>
@@ -414,7 +414,7 @@ MTC CA Operators are exempt from the signature algorithm and encoding restrictio
 
 #### 2.4.4. Linting
 
-For the purposes of Section 4.3.1.2 ("Pre-Issuance Linting") of the Baseline Requirements, MTC CA Operators SHOULD perform pre-issuance linting on `TBSCertificateLogEntry` structures prior to issuance log entry inclusion. This pre-issuance linting SHOULD block Subscriber certificate issuance (i.e., prevent a `TBSCertificateLogEntry` from being added to the MTC CA’s issuance log) for any certificate that does not conform to the applicable certificate profile in effect at the time of issuance.
+For the purposes of Section 4.3.1.2 ("Linting of to-be-signed Certificate content") of the Baseline Requirements, MTC CA Operators SHOULD perform pre-issuance linting on `TBSCertificateLogEntry` structures prior to issuance log entry inclusion. This pre-issuance linting SHOULD block Subscriber certificate issuance (i.e., prevent a `TBSCertificateLogEntry` from being added to the MTC CA’s issuance log) for any certificate that does not conform to the applicable certificate profile in effect at the time of issuance.
 
 MTC CA Operators SHOULD perform post-issuance linting on Standalone certificates prior to Subscriber delivery.
 
@@ -454,7 +454,7 @@ To guarantee interoperability between MTC CAs, mirrors, monitors, and ACME clien
 
 To ensure Subscriber certificate information is widely available, MTC CA Operators MUST attempt to submit all issuance log updates to all Chrome-recognized Mirroring Cosigners in `Candidate`, `Qualified`, and `Usable` states described in Section 3.3. ("Mirroring Cosigner States"). MTC CA Operators MUST regularly consume Chrome’s [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json) to ensure newly added or updated Mirroring Cosigners in these states are promptly recognized; operators SHOULD incorporate such changes into their active submission configurations within 24 hours of publication, and MUST do so within 72 hours of publication. If a Mirroring Cosigner endpoint is unreachable or returning errors, the MTC CA Operator MAY apply automated exponential backoff to its submission attempts, provided it continues periodic submissions of its latest signed checkpoint at intervals no greater than 15 minutes. Upon receiving a successful response, the MTC CA Operator MUST immediately resume its normal submission cadence, and is not required to submit prior signed checkpoints superseded by a larger tree size. Upon a Mirroring Cosigner transitioning out of these states (e.g., to `Frozen`) or no longer being included in [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json), MTC CA Operators MAY stop submitting issuance log updates to it. Chrome will monitor to ensure that cosigned mirror checkpoints and supporting log tiles are made available on mirror endpoints in accordance with the timeliness SLA defined in Section 3.2.3. ("Cosigning Timeliness").
 
-To prevent log fragmentation and ensure consistent oversight, MTC CA Operators MUST issue Subscriber certificates to only one issuance log at a time per Active CA Cosigner Key. If an issuance log becomes inoperable, the MTC CA Operator MAY rotate to a new issuance log to maintain issuance availability. Every rotation to a new issuance log for the same Active CA Cosigner Key MUST be publicly reported as an incident, as specified in Section 2.7.3. ("Publicly Reporting on Incidents"). Rotation to a new issuance log or the subsequent retirement of a CA Cosigner Key does not invalidate Subscriber certificates previously issued to the inoperable issuance log. If the CA chooses to retire the associated CA Cosigner Key as a result of the issuance log failure, Chrome may apply a Key Sunset Date, as described in Section 2.6.3. ("CA Cosigner Key Lifecycle & Rotation") to allow previously issued certificates to remain trusted by Chrome clients until their natural expiry.
+To prevent log fragmentation and ensure consistent oversight, MTC CA Operators MUST issue Subscriber certificates to only one issuance log at a time per Active CA Cosigner Key. If an issuance log becomes inoperable, the MTC CA Operator MAY rotate to a new issuance log to maintain issuance availability. Every rotation to a new issuance log for the same Active CA Cosigner Key MUST be publicly reported as an incident, as specified in Section 2.7.3. ("Publicly Reporting on Incidents"). Rotation to a new issuance log or the subsequent retirement of a CA Cosigner Key does not invalidate Subscriber certificates previously issued to the inoperable issuance log. If the CA chooses to retire the associated CA Cosigner Key as a result of the issuance log failure, Chrome may apply a Key Sunset Date, as described in Section 2.6.3. ("CA Cosigner Key Lifecycle and Rotation") to allow previously issued certificates to remain trusted by Chrome clients until their natural expiry.
 
 ##### 2.5.1.3. Data Retention and Log Pruning
 
