@@ -1,9 +1,9 @@
 ---
-title: Chrome Quantum-resistant Root Program Policy, Version 0.4.0
+title: Chrome Quantum-resistant Root Program Policy, Version 1.0.0
 ---
-# [DRAFT] Chrome Quantum-resistant Root Program Policy, Version 0.4.0
+# Chrome Quantum-resistant Root Program Policy, Version 1.0.0
 
-## Last updated: 2026-10-28
+## Last updated: 2026-12-04
 
 ## Table of Contents
 
@@ -33,6 +33,7 @@ title: Chrome Quantum-resistant Root Program Policy, Version 0.4.0
       - [2.4.3.3. CRL Profile](#2433-crl-profile)
     - [2.4.4. Linting](#244-linting)
     - [2.4.5. Criteria for Chrome Usability](#245-criteria-for-chrome-usability)
+    - [2.4.6. Test Web Pages](#246-test-web-pages)
   - [2.5. MTC CA Issuance Log](#25-mtc-ca-issuance-log)
     - [2.5.1. Issuance Log Operations](#251-issuance-log-operations)
       - [2.5.1.1. Technical Specifications](#2511-technical-specifications)
@@ -63,15 +64,15 @@ title: Chrome Quantum-resistant Root Program Policy, Version 0.4.0
   - [3.4. Mirroring Cosigner Lifecycle and Rotation](#34-mirroring-cosigner-lifecycle-and-rotation)
 - [References](#references)
 
-## **Introduction**
+## Introduction
 
-The Chrome Quantum-resistant Root Program (CQRP) establishes the minimum requirements for [Merkle Tree Certificate](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-07) Certification Authorities (referred to as "MTC CAs") to be trusted by default in Chrome.
+The Chrome Quantum-resistant Root Program (CQRP) establishes the minimum requirements for [Merkle Tree Certificate](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08) Certification Authorities (referred to as "MTC CAs") to be trusted by default in Chrome.
 
 As [announced](https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html) in February 2026, Chrome will not add traditional X.509 certificates containing post-quantum cryptography to the Chrome Root Store. Instead, the Chrome Quantum-resistant Root Store (CQRS) relies entirely on MTC CAs to decouple connection security strength from TLS handshake payload size while integrating transparency directly into the issuance process.
 
 This policy does not apply to or impact CAs that are not trusted by default in Chrome and only issue certificates to an enterprise organization (sometimes called "enterprise," "private," or "locally trusted" CAs used for internal resources like corporate intranet sites or applications that do not directly interact with external users of the public Internet). For private PKI use cases, Chrome [supports](https://chromestatus.com/feature/5174590524489728) traditional X.509 certificates and trust anchors using ML-DSA in TLS 1.3 as of Chrome 150.
 
-Unlike a traditional root store consisting of X.509 certificates acting as trust anchors for certificate chain validation and accompanying metadata, the CQRS encompasses both MTC CAs (i.e., TLS server authentication certificate issuers responsible for domain control validation and Merkle Tree generation) and Mirrors (i.e., entities responsible for replicating and cosigning log views to guarantee transparency and split-view resistance). The complete list of MTC CAs and Mirroring Cosigners included in the CQRS is published in [https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json), with keys provided in [https://www.gstatic.com/mtcs/cosigners/v1/cosigners.pem](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.pem).
+Unlike a traditional root store consisting of X.509 certificates acting as trust anchors for certificate chain validation and accompanying metadata, the CQRS encompasses both MTC CAs (i.e., TLS server authentication certificate issuers responsible for domain control validation and Merkle Tree generation) and Mirrors (i.e., entities responsible for replicating and cosigning log views to guarantee transparency and split-view resistance). The complete list of MTC CAs and Mirroring Cosigners included in the CQRS is published in [https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json) ([schema](https://www.gstatic.com/mtcs/cosigners/v1/cosigners_schema.json)), with keys provided in [https://www.gstatic.com/mtcs/cosigners/v1/cosigners.pem](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.pem).
 
 > [!NOTE]
 > `cosigners.json` and `cosigners.pem` are published solely for Chrome, CQRS operators, and monitors, and may contain keys that are not unconditionally trusted by Chrome. They MUST NOT be used for MTC validation in non-Chrome TLS clients, as unauthorized reliance endangers third-party users, Chrome users, and the broader ecosystem. Google provides no SLA or stability guarantees for unauthorized users and may modify these files in any way without notice; permitted consumers should cache recent versions locally.
@@ -88,30 +89,32 @@ Inclusion in the Chrome Root Store does not guarantee admission into the CQRS, n
 
 Because this area is evolving rapidly, this policy will change over time. Stakeholders can expect an emphasis on **security, simplicity, predictability, transparency,** and **resilience.** To respond effectively to emerging security risks and standards, Google reserves the right to modify this policy as necessary. Although Google intends to provide reasonable notice for policy updates, advance notice is not guaranteed. Participants in the CQRS are expected to maintain the operational agility and technical capabilities required to implement policy changes without disrupting ecosystem availability. Any questions regarding this policy can be directed to chrome-quantum-resistant-root-program [at] google [dot] com.
 
-### **Preparing and Applying for Inclusion**
+### Preparing and Applying for Inclusion
 
 Organizations are welcome to apply for inclusion in the CQRS as an MTC CA Operator if they meet the minimum requirements detailed in this policy and follow the submission guidelines detailed in [Preparing and Applying for Inclusion](https://googlechrome.github.io/chromerootprogram/cqrp/apply/).
 
-### **Chrome's Ongoing Commitment to Transport Security**
+### Chrome's Ongoing Commitment to Transport Security
 
 The CQRP is purpose-driven and designed to serve Chrome users' security needs. Its existence and this corresponding policy represent Google's [ongoing commitment](https://transparencyreport.google.com/https/overview?hl=en) to upholding secure and reliable network connections in Chrome.
 
 In support of this commitment, Google, as it deems appropriate and at its sole discretion, includes or removes MTC CA and Mirroring Cosigners in the CQRS. The selection and ongoing inclusion of these operators is done to enhance the security of Chrome. Inclusion in the root store, both initially and sustained, is not guaranteed to any CQRS Applicant or MTC CA Operator.
 
-## **Change History**
+## Change History
 
 | Version | Date | Note |
 | :---- | :---- | :---- |
+| 1.0.0 | 2026.12.04 | Final release with four rounds of feedback considered. |
 | 0.4.0 (RC 1.0.0) | 2026.10.28 | Fourth draft release with additional feedback considered and updated to align with draft-ietf-plants-merkle-tree-certs-07. This draft is considered Release Candidate (RC) Version 1.0.0. |
 | 0.3.0 | 2026.08.14 | Third draft release with additional feedback considered, a reorganization of sections, and new subsection headers. |
 | 0.2.0 | 2026.06.17 | Second draft release with feedback considered. |
 | 0.1.0 | 2026.05.14 | Initial draft release for feedback. |
 
-## **Definitions**
+## Definitions
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [BCP 14](https://www.rfc-editor.org/info/bcp14) when, and only when, they appear in all capitals, as shown here.
 
-**Note:** This policy applies BCP 14 keywords as defined above. Separately, and as a matter of program intent, the CQRP often uses SHOULD in part to phase in requirements whose immediate mandate would outpace available tooling or ecosystem maturity.
+> [!NOTE]
+> This policy applies BCP 14 keywords as defined above. Separately, and as a matter of program intent, the CQRP often uses SHOULD in part to phase in requirements whose immediate mandate would outpace available tooling or ecosystem maturity.
 
 **CQRS Applicant**: A legal entity that has an open inclusion request submitted to Google Chrome in the [Chromium Issues Tracker](https://issues.chromium.org/issues/new?component=2114629&template=2386551).
 
@@ -125,16 +128,16 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 **Planned Maintenance**: A service interruption announced on the operator's public status page no less than 48 hours before it begins, and limited to the duration announced. Any other service interruption, including any portion of a maintenance window extending beyond its announced end time, is considered "unplanned."
 
-## **1. Participation in the Root Store**
+## 1. Participation in the Root Store
 
-### **1.1. Eligibility**
+### 1.1. Eligibility
 
 Initial eligibility to [apply for inclusion](https://googlechrome.github.io/chromerootprogram/cqrp/apply/) in the CQRS is restricted to [organizations](https://certificate.transparency.dev/logs/) responsible for operating a "[usable](https://googlechrome.github.io/CertificateTransparency/log_states.html)" Certificate Transparency (CT) Log prior to February 1, 2026. These organizations have already demonstrated the operational excellence and high-availability infrastructure required to run global security services that underpin default TLS connections in Chrome. Since MTC technology shares significant architectural similarities with CT, these operators are uniquely qualified to ensure MTCs are able to get off the ground quickly and successfully.
 
 > [!NOTE]
 > A future update to this policy is expected to establish requirements and open applications for additional MTC CA Operators (i.e., organizations that do not satisfy the above initial eligibility restrictions). Once eligible to apply, these prospective MTC CA Operators will be required to minimally first apply as a Mirroring Operator and demonstrate operational capability and high-availability infrastructure reliability by successfully operating a trusted Mirroring Cosigner in the CQRS, as defined by this policy, for a specified period before their CA Cosigners will be considered for inclusion in the CQRS.
 
-### **1.2. Beneficial Ownership**
+### 1.2. Beneficial Ownership
 
 MTC Operators and CQRS Applicants MUST provide comprehensive ownership disclosures so the CQRP can fully evaluate the entity's ultimate beneficial corporate ownership, parent entities, and corporate control structure. In its public Repository (as defined within the CA/Browser Forum "[Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates](https://cabforum.org/baseline-requirements-documents/)" (Baseline Requirements)), the operator MUST disclose:
 
@@ -152,13 +155,13 @@ When an operator intends to transfer ownership, trust in the new operator is not
 
 Not limited to the circumstances above, the CQRP reserves the right to require re-application to the CQRS.
 
-### **1.3. Operator Independence**
+### 1.3. Operator Independence
 
 To prevent single points of failure, every entity participating in the CQRS MUST be completely distinct from all other operators in the CQRS. Organizational independence is maintained through transparency, continuous monitoring, and ongoing re-evaluation processes.
 
 For the purposes of this policy, an entity is "distinct" from another operator if and only if they are separate legal, corporate, and operational entities that share no common ownership, ultimate corporate control, parent companies, administrative access, or control over cosigner key material.
 
-### **1.4. Facilities and Geographic Diversity**
+### 1.4. Facilities and Geographic Diversity
 
 To provide baseline assurance of physical, environmental, and operational security, all MTC CA Operator infrastructure MUST (and Mirroring Operator infrastructure SHOULD) be hosted in facilities that maintain an active ISO/IEC 27001 certification, AICPA SOC 2 Type II / SOC 3 attestation, or an equivalent security framework audited at least annually by an independent third party. Operators MAY satisfy this requirement through the inherited facility certifications of their underlying cloud or colocation provider.
 
@@ -171,15 +174,15 @@ Specific only to MTC CA Operator infrastructure:
 
 Inclusion or usability standards will not be reduced solely to satisfy geographic diversity preferences.
 
-## **2. Minimum Requirements for MTC CA Operators**
+## 2. Minimum Requirements for MTC CA Operators
 
-### **2.1. Public General Availability**
+### 2.1. Public General Availability
 
 To ensure the CQRS supports the diverse needs of the web, MTC CA Operators MUST offer Subscriber certificate issuance as a service generally available to the public. An issuance service is considered generally available if it is open to any qualifying Subscriber under publicly documented criteria, and is not restricted to an operator's internal infrastructure or corporate affiliates. This requirement does not prohibit the MTC CA Operator from also offering other certificate issuance services that are not generally available to the public, provided those services do not negatively impact the availability of the CA Cosigner(s) trusted by default in Chrome. To manage risk and ensure system stability during initial deployment, upon initial inclusion in the CQRS, an MTC CA Operator MAY conduct a phased rollout for up to 60 calendar days, during which certificate issuance MAY be restricted to a controlled set of Subscribers. Following the conclusion of this period, the MTC CA Operator MUST transition the service to full public general availability.
 
 To ensure that inclusion in the CQRS provides equitable public value, MTC CA Operators MUST NOT condition the acceptance of a certificate request or the issuance of a certificate on the Subscriber’s use of other services, products, or platforms offered by the MTC CA Operator or its affiliates (e.g., hosting or CDN services). This requirement does not prohibit the MTC CA Operator from requiring the use of its own platform or account management services for the purpose of authentication, quota management, or abuse prevention, provided these access mechanisms are made generally available to the public.
 
-#### **2.1.1. Disclosures Manifest**
+#### 2.1.1. Disclosures Manifest
 
 MTC CA Operators MUST create, publish, and continuously maintain an [mtc-disclosures.json](https://github.com/GoogleChrome/chromerootprogram/blob/main/content/cqrp/disclosures/mtc-disclosures.schema.json) ([example](https://github.com/GoogleChrome/chromerootprogram/blob/main/content/cqrp/disclosures/mtc-disclosures.json)). The manifest MUST:
 
@@ -189,7 +192,7 @@ MTC CA Operators MUST create, publish, and continuously maintain an [mtc-disclos
 * accurately specify all key-specific disclosure URLs for each CA Cosigner Key included in the CQRS; and
 * be updated within 14 calendar days of any material change to any contained URL or disclosure metadata.
 
-### **2.2. Service Uptime and Maintenance Notifications**
+### 2.2. Service Uptime and Maintenance Notifications
 
 The MTC CA Operator SHOULD maintain continuous availability of its Subscriber certificate issuance services. As the ecosystem relies on automated renewal of certificates, and prolonged downtime risks widespread TLS breakage for website operators, the MTC CA Operator MUST NOT experience any single, unplanned service outage exceeding 24 consecutive hours, during which certificate issuance and management is unavailable to Subscribers through any of the operator’s endpoints. All Planned Maintenance MUST be publicly announced, minimally on the MTC CA Operator's public status page (described below).
 
@@ -200,13 +203,13 @@ MTC CA Operators MUST maintain a freely accessible, public status page that repo
 * provide timely status updates throughout active service degradations or disruptions, detailing affected components, operational impact, and estimated resolution timelines as substantive information becomes available, followed by a post-incident root-cause summary (or a direct link to the corresponding public incident report required under Section 2.7.3.1. ("Incident Reports")); and  
 * maintain a publicly viewable archive of all past service incidents and maintenance events for a minimum of 365 days.
 
-### **2.3. PKI Policy Governance**
+### 2.3. PKI Policy Governance
 
-#### **2.3.1. CA/Browser Forum TLS Server Authentication Baseline Requirements**
+#### 2.3.1. CA/Browser Forum TLS Server Authentication Baseline Requirements
 
 MTC CA Operators that issue TLS server authentication Subscriber certificates trusted in Chrome by default MUST adhere to the latest version of the Baseline Requirements, except as described in the remainder of this policy. Because MTCs fundamentally differ from traditional X.509 certificates, this policy modifies, strengthens, limits, or exempts MTC CAs from certain Baseline Requirements. In the event of any conflict or incompatibility between the Baseline Requirements and this policy, the requirements of this policy SHALL take precedence.
 
-#### **2.3.2. MTC CA Operator Policies**
+#### 2.3.2. MTC CA Operator Policies
 
 MTC CA Operators MUST accurately describe the policies and practices of their MTC CA(s) within a combined CP/CPS that is:
 
@@ -249,13 +252,13 @@ Because a CP/CPS is considered a binding operational commitment, it needs to pro
 
 The requirements in this section do not prohibit MTC CA Operators from maintaining additional policy documents, which may also be considered authoritative by other stakeholders. However, the consolidated policy document made available to the CQRP MUST NOT conflict with any additional policy documents that might exist for the corresponding PKI.
 
-### **2.4. Certificate Issuance Lifecycle and Profiles**
+### 2.4. Certificate Issuance Lifecycle and Profiles
 
 For the purpose of this policy and the expectations of the Baseline Requirements, MTC Subscriber certificate issuance (including the "certificate signing operation") occurs when the CA Cosigner private key is first applied to sign an issuance log checkpoint that incorporates the corresponding `TBSCertificateLogEntry` into the Merkle Tree.
 
 MTC CA Operators MUST provide both Standalone and Landmark-relative certificates.
 
-#### **2.4.1. Domain Control Validation**
+#### 2.4.1. Domain Control Validation
 
 MTC CA Operators MUST validate domain control in accordance with Section 3.2.2.4 ("Validation of Domain Authorization or Control") and Section 3.2.2.5 ("Authentication for an IP Address") of the Baseline Requirements, subject to the following modifications:
 
@@ -273,7 +276,7 @@ The following domain control validation methods are being deprecated in the Base
 
 Domain control validation data reuse MUST be limited to a maximum of 10 days.
 
-#### **2.4.2. Automation Support**
+#### 2.4.2. Automation Support
 
 To enable reliable, rapid issuance and renewal without manual intervention, Subscriber certificates MUST be able to be issued and retrieved using an ACME-based service. The ACME service SHOULD conform to [RFC 8555](https://www.rfc-editor.org/info/rfc8555) and interoperate with standard ACME clients without requiring custom client-side software modifications for account registration, domain authorization, order processing, certificate issuance and management, and retrieval workflows. Any divergences from RFC 8555 MUST be documented in Section 4.1.2 of the combined CP/CPS.
 
@@ -297,13 +300,13 @@ When conducting operational ARI testing:
 
 The MTC CA SHOULD also support the ACME Profiles Extension ([draft-ietf-acme-profiles](https://datatracker.ietf.org/doc/draft-ietf-acme-profiles/)) and use it as a mechanism to allow ACME clients to dynamically discover and select among different certificate profiles offered by the CA.
 
-#### **2.4.3. Certificate and CRL Profiles**
+#### 2.4.3. Certificate and CRL Profiles
 
 The subsections below detail the profile requirements for MTC CA Cosigner Certificates, Subscriber TLS Certificates, and CRLs.
 
-##### **2.4.3.1. MTC CA Cosigner Certificate Profile**
+##### 2.4.3.1. MTC CA Cosigner Certificate Profile
 
-MTC CA Cosigner Certificates MUST conform to the MTC CA Certificate Profile defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-07) and the mtc-tlog [specification](https://c2sp.org/mtc-tlog@v0.1.0). MTC CA Operators are exempt from the signature algorithm and key size restrictions specified in Section 6.1.5 ("Key Sizes and Algorithms") and Section 7.1.3 ("Algorithm Identifiers") of the Baseline Requirements when using the ML-DSA ([RFC 9881](https://www.rfc-editor.org/info/rfc9881)) keys permitted by this policy.
+MTC CA Cosigner Certificates MUST conform to the MTC CA Certificate Profile defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08) and the mtc-tlog [specification](https://c2sp.org/mtc-tlog@v0.2.0). MTC CA Operators are exempt from the signature algorithm and key size restrictions specified in Section 6.1.5 ("Key Sizes and Algorithms") and Section 7.1.3 ("Algorithm Identifiers") of the Baseline Requirements when using the ML-DSA ([RFC 9881](https://www.rfc-editor.org/info/rfc9881)) keys permitted by this policy.
 
 In addition to the above listed specifications, these certificates MUST adhere to the following cryptographic constraints:
 
@@ -334,11 +337,11 @@ In addition to the above listed specifications, these certificates MUST adhere t
 
 | Extension | Presence | Critical | Description |
 | :---- | :---- | :---- | :---- |
-| `keyUsage` | MUST | YES | MUST be defined in accordance with the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-07). `cRLSign` MUST also be present. |
+| `keyUsage` | MUST | YES | MUST be defined in accordance with the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08). `cRLSign` MUST also be present. |
 
-##### **2.4.3.2. Subscriber TLS Server Authentication Certificate Profile**
+##### 2.4.3.2. Subscriber TLS Server Authentication Certificate Profile
 
-MTC CA Operators MUST provide Subscriber certificates in the Standalone and Landmark-relative formats, both derived from the same underlying `TBSCertificateLogEntry` and defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-07).
+MTC CA Operators MUST provide Subscriber certificates in the Standalone and Landmark-relative formats, both derived from the same underlying `TBSCertificateLogEntry` and defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08).
 
 For the purposes of this profile, MTC CA Operators are exempt from the serial number CSPRNG entropy requirements specified in Section 7.1.2.1 ("Serial Number") of the Baseline Requirements.
 
@@ -355,7 +358,7 @@ Except as modified above or where specified in the tables below, Subscriber cert
     <tr>
       <td><code>serialNumber</code></td>
       <td rowspan="4">
-        <p>MUST be defined in accordance with the MTC <a href="https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-07">specification</a>.</p>
+        <p>MUST be defined in accordance with the MTC <a href="https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08">specification</a>.</p>
         <p>In addition to the algorithms and key sizes permitted by the Baseline Requirements, MTC CA Operators MAY issue Subscriber certificates using ML-DSA keys. When an ML-DSA key is used, the CA MUST indicate the algorithm using one of the following identifiers:</p>
         <ul>
           <li>ML-DSA-44 (OID: <code>2.16.840.1.101.3.4.3.17</code>), or</li>
@@ -402,11 +405,11 @@ Except as modified above or where specified in the tables below, Subscriber cert
 | `issuerAlternativeName` | MAY | NO | MAY include an arbitrary cosmetic name (e.g., for the commercial entity the Subscriber engaged to cause the issuance of the certificate). If included, this cosmetic name MUST be encoded as a `directoryName` within the `GeneralNames` structure, and SHOULD be represented using the `organizationName` (O) and/or `commonName` (CN) attributes. Other `GeneralName` types MUST NOT be used for this cosmetic purpose. |
 | Signed Certificate Timestamp List | MUST NOT | - | - |
 
-##### **2.4.3.3. CRL Profile**
+##### 2.4.3.3. CRL Profile
 
 MTC CA Operators are exempt from the signature algorithm and encoding restrictions specified in Section 7.1.3.2 ("Signature AlgorithmIdentifier") of the Baseline Requirements when signing CRLs. Instead, CRLs MUST be signed using an Active CA Cosigner Key in accordance with Section 2.6.2. ("CA Cosigner Key Use") of this policy.
 
-#### **2.4.4. Linting**
+#### 2.4.4. Linting
 
 For the purposes of Section 4.3.1.2 ("Pre-Issuance Linting") of the Baseline Requirements, MTC CA Operators SHOULD perform pre-issuance linting on `TBSCertificateLogEntry` structures prior to issuance log entry inclusion. This pre-issuance linting SHOULD block Subscriber certificate issuance (i.e., prevent a `TBSCertificateLogEntry` from being added to the MTC CA’s issuance log) for any certificate that does not conform to the applicable certificate profile in effect at the time of issuance.
 
@@ -421,7 +424,7 @@ As open-source and industry linting tools add support for MTC formats, MTC CA Op
 
 When an MTC CA Operator becomes aware of a flawed private key generation method, or a demonstrated method or vulnerability that exposes a Subscriber's Private Key to compromise, the operator SHOULD update its pre-issuance validation systems to prevent future certificate issuance using keys generated by that method. MTC CA Operators are exempt from the requirement in Section 4.9.1.1 of the Baseline Requirements to scan extant public keys or revoke extant Subscriber certificates as a result of that discovery, and MAY rely on pre-issuance blocking and the natural expiration of extant certificates.
 
-#### **2.4.5. Criteria for Chrome Usability**
+#### 2.4.5. Criteria for Chrome Usability
 
 To guarantee that a certificate's inclusion in an issuance log has been independently witnessed and to protect Chrome clients against log tampering or split-views created by an MTC CA, Subscriber certificates MUST meet the following criteria to be trusted by Chrome:
 
@@ -430,29 +433,33 @@ To guarantee that a certificate's inclusion in an issuance log has been independ
 
 MTC CAs are not required to delay the publication of their own signed checkpoints at the issuance log's primary checkpoint endpoint while awaiting Mirror cosignatures.
 
-### **2.5. MTC CA Issuance Log**
+#### 2.4.6. Test Web Pages
 
-#### **2.5.1. Issuance Log Operations**
+For the purposes of the test Web page requirement in Section 2.2 of the Baseline Requirements, MTC CA Operators MUST host the required test Web pages using Subscriber certificates issued under each Active CA Cosigner Key included in the CQRS, in place of "each publicly trusted Root Certificate". MTC CA Operators are exempt from the requirement to host test Web pages using revoked and expired Subscriber certificates.
 
-##### **2.5.1.1. Technical Specifications**
+### 2.5. MTC CA Issuance Log
 
-The MTC CA Operator MUST operate an issuance log that cryptographically binds all issued Subscriber certificates into a verifiable Merkle Tree and that MUST be made publicly available in accordance with the mtc-tlog [specification](https://c2sp.org/mtc-tlog@v0.1.0).
+#### 2.5.1. Issuance Log Operations
 
-To guarantee interoperability between MTC CAs, mirrors, monitors, and ACME clients across the ecosystem, the issuance log MUST strictly implement the API endpoints, cryptographic formats, and Merkle Tree structures defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-07) and the tlog-tiles [specification](https://c2sp.org/tlog-tiles@v1.0.0).
+##### 2.5.1.1. Technical Specifications
 
-##### **2.5.1.2. Issuance Log Mirroring and Continuity**
+The MTC CA Operator MUST operate an issuance log that cryptographically binds all issued Subscriber certificates into a verifiable Merkle Tree and that MUST be made publicly available in accordance with the mtc-tlog [specification](https://c2sp.org/mtc-tlog@v0.2.0).
 
-To ensure Subscriber certificate information is widely available, MTC CA Operators MUST attempt to submit all issuance log updates to all Chrome-recognized Mirroring Cosigners in `Candidate`, `Qualified`, and `Usable` states described in Section 3.3. ("Mirroring Cosigner States"). Chrome will monitor to ensure that cosigned mirror checkpoints and supporting log tiles are made available on mirror endpoints in accordance with the timeliness SLA defined in Section 3.2.3. ("Cosigning Timeliness").
+To guarantee interoperability between MTC CAs, mirrors, monitors, and ACME clients across the ecosystem, the issuance log MUST strictly implement the API endpoints, cryptographic formats, and Merkle Tree structures defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08) and the tlog-tiles [specification](https://c2sp.org/tlog-tiles@v1.0.0).
+
+##### 2.5.1.2. Issuance Log Mirroring and Continuity
+
+To ensure Subscriber certificate information is widely available, MTC CA Operators MUST attempt to submit all issuance log updates to all Chrome-recognized Mirroring Cosigners in `Candidate`, `Qualified`, and `Usable` states described in Section 3.3. ("Mirroring Cosigner States"). MTC CA Operators MUST regularly consume Chrome’s [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json) to ensure newly added or updated Mirroring Cosigners in these states are promptly recognized; operators SHOULD incorporate such changes into their active submission configurations within 24 hours of publication, and MUST do so within 72 hours of publication. If a Mirroring Cosigner endpoint is unreachable or returning errors, the MTC CA Operator MAY apply automated exponential backoff to its submission attempts, provided it continues periodic submissions of its latest signed checkpoint at intervals no greater than 15 minutes. Upon receiving a successful response, the MTC CA Operator MUST immediately resume its normal submission cadence, and is not required to submit prior signed checkpoints superseded by a larger tree size. Upon a Mirroring Cosigner transitioning out of these states (e.g., to `Frozen`) or no longer being included in [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json), MTC CA Operators MAY stop submitting issuance log updates to it. Chrome will monitor to ensure that cosigned mirror checkpoints and supporting log tiles are made available on mirror endpoints in accordance with the timeliness SLA defined in Section 3.2.3. ("Cosigning Timeliness").
 
 To prevent log fragmentation and ensure consistent oversight, MTC CA Operators MUST issue Subscriber certificates to only one issuance log at a time per Active CA Cosigner Key. If an issuance log becomes inoperable, the MTC CA Operator MAY rotate to a new issuance log to maintain issuance availability. Every rotation to a new issuance log for the same Active CA Cosigner Key MUST be publicly reported as an incident, as specified in Section 2.7.3. ("Publicly Reporting on Incidents"). Rotation to a new issuance log or the subsequent retirement of a CA Cosigner Key does not invalidate Subscriber certificates previously issued to the inoperable issuance log. If the CA chooses to retire the associated CA Cosigner Key as a result of the issuance log failure, Chrome may apply a Key Sunset Date, as described in Section 2.6.3. ("CA Cosigner Key Lifecycle & Rotation") to allow previously issued certificates to remain trusted by Chrome clients until their natural expiry.
 
-##### **2.5.1.3. Data Retention and Log Pruning**
+##### 2.5.1.3. Data Retention and Log Pruning
 
 MTC CA Operators MUST NOT prune any log entry with a serial number greater than or equal to the `safe_to_prune_before` value published by Chrome in [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json). For capacity planning, operators SHOULD retain entries for at least 35 days after the end of the certificate's validity period (Chrome updates `safe_to_prune_before` to reflect entries that have been revoked or expired for at least 35 days).
 
 To further prevent fragmented or hidden issuance logs and ensure monitors can predictably track all active issuance, Chrome enforces a strict upper bound on the number of issuance logs associated with a single CA Cosigner Key. For any given CA Cosigner Key, Chrome will only trust issuance log numbers 1 through 5. When transitioning to a new issuance log, the MTC CA Operator MUST use the next sequential issuance log number. Subscriber certificates issued to an issuance log number of 6 or greater will not be trusted by Chrome clients.
 
-##### **2.5.1.4. Service Availability and Reporting**
+##### 2.5.1.4. Service Availability and Reporting
 
 The MTC CA issuance log MUST maintain high availability for read operations:
 
@@ -463,17 +470,17 @@ Any Planned Maintenance that will interrupt these services MUST be publicly anno
 
 Upon becoming aware of any event that results in a failure to meet either availability requirement, the MTC CA Operator MUST submit a public incident report following the guidance in Section 2.7.3.1. ("Incident Reports"). The availability SLAs for a specific CA Cosigner Key's issuance log apply only until its final retention (Key Sunset Date + maximum permitted certificate lifetime + 35 days) has elapsed, after which Chrome no longer monitors the endpoint.
 
-#### **2.5.2. Issuance Log Cryptographic Integrity**
+#### 2.5.2. Issuance Log Cryptographic Integrity
 
 The foundational security guarantee of the CQRS is the immutability of the MTC CA issuance log. If an MTC CA issuance log presents a split-view or cannot serve its data in a cryptographically verifiable way, it is considered a catastrophic failure. Any non-cryptographically verifiable issuance log MUST automatically discontinue Subscriber certificate issuance and the MTC CA Operator MUST issue a public incident report. Such failures MAY result in the CA Cosigner’s removal from the CQRS.
 
-### **2.6. CA Cosigners**
+### 2.6. CA Cosigners
 
 Each CA Cosigner MUST operate in full conformance with this policy throughout its entire operational lifecycle, beginning at the time of key generation and continuing until the key is removed from the CQRS.
 
-#### **2.6.1. CA Cosigner Key Generation**
+#### 2.6.1. CA Cosigner Key Generation
 
-To protect key material from unauthorized extraction, duplication, or misuse, CA Cosigner private keys MUST be generated, maintained, and perform all cryptographic operations within a Hardware Security Module (HSM) that is formally validated to FIPS 140-3 Level 3 or Common Criteria (CC) EAL 4+ (or higher). This requirement does not preclude the creation of secure, encrypted key backups or wrapped key transfers for disaster recovery or HSM migration, provided that the plaintext key material never exists outside of a validated HSM boundary and that all backup or transfer operations are performed under multi-person control by individuals in authorized Trusted Roles (as defined in the Network and Certificate System Security Requirements).
+To protect key material from unauthorized extraction, duplication, or misuse, CA Cosigner private keys MUST be generated, maintained, and perform all cryptographic operations within a Hardware Security Module (HSM) that is formally validated to FIPS 140-3 Level 3 or Common Criteria (CC) EAL 4+ (or higher). This requirement does not preclude the creation of secure, encrypted key backups or wrapped key transfers for business continuity, disaster recovery or HSM migration, provided that the plaintext key material never exists outside of a validated HSM boundary and that all backup or transfer operations are performed under multi-person control by individuals in authorized Trusted Roles (as defined in the Network and Certificate System Security Requirements).
 
 For the purposes of Section 6.1.1.1 ("CA Key Pair Generation") of the Baseline Requirements, MTC CA Cosigner Keys are considered to be CA Key Pairs for a Root Certificate.
 
@@ -491,7 +498,7 @@ Effective January 1, 2029, the HSM storing CA Cosigner Keys not already trusted 
 
 MTC CA Operators MUST collect written evidence from a Qualified Auditor (as defined within the Baseline Requirements) using their approved format for key generation ceremonies, that identifies the date(s) and approximate location(s) of the key generation ceremony and attests to the operator's adherence to the requirements defined in Section 6.1.1.1 ("CA Key Pair Generation") and 6.2 ("Private Key Protection and Cryptographic Module Engineering Controls") of the Baseline Requirements. These audit attestations MUST be hosted in the MTC CA Operator’s Repository.
 
-#### **2.6.2. CA Cosigner Key Use**
+#### 2.6.2. CA Cosigner Key Use
 
 CA Cosigner Keys MUST only be used in support of the MTC CA and its ancillary functions. To maintain a flat trust hierarchy, MTC CAs MUST NOT issue Subordinate CA certificates of any kind.
 
@@ -509,7 +516,7 @@ To ensure resilience against operational disruption and support disaster recover
 > [!NOTE]
 > (*) While ML-DSA-44 keys and a 7-day Subscriber certificate validity are RECOMMENDED, a future update to this policy is expected to allow the use of up to 3 ML-DSA-87 Active CA Cosigner Keys (which will be restricted to a maximum Subscriber certificate validity of 7 days).
 
-#### **2.6.3. CA Cosigner Key Lifecycle and Rotation**
+#### 2.6.3. CA Cosigner Key Lifecycle and Rotation
 
 MTC CA Operators are responsible for managing the lifecycle of their CA Cosigner Keys in coordination with the CQRP and the ecosystem to ensure a seamless transition during planned rotations. To facilitate this transition and safely stage the update across Chrome clients, MTC CA Operators MUST submit requests to add or remove CA Cosigner Keys from the CQRS at least 30 calendar days in advance of a quarterly scheduled update, utilizing key material that was generated no more than 4 years prior to the request submission date. Key additions and removals will only be targeted for processing on the 15th day of January, April, July, and October.
 
@@ -549,9 +556,9 @@ A valid rotation and invalid addition might look something like:
 * An operator currently has 4 Active keys and 2 Reserve keys. They submit a request to retire and remove 1 Active key, transition 1 Reserve key to Active, and add 1 new Reserve key. Upon processing, the net result is 4 Active and 2 Reserve keys. This is valid.  
 * An operator currently has 4 Active keys. They submit a request to transition 1 Reserve key to Active, but do not submit a retirement for an existing Active key. Because the processed result would be 5 Active keys, the update request will be rejected. This is invalid.
 
-### **2.7. Oversight and Incident Reporting**
+### 2.7. Oversight and Incident Reporting
 
-#### **2.7.1. Annual Third Party Audits**
+#### 2.7.1. Annual Third Party Audits
 
 At this time, MTC CAs are exempt from the annual, contiguous audit requirements detailed in Section 8 ("Compliance Audit and Other Assessments") of the Baseline Requirements. This exemption exists because current compliance evaluation criteria are bound to traditional X.509 architectures and may not accurately apply to MTC operations, especially while the underlying standards remain in active development.
 
@@ -560,11 +567,11 @@ In lieu of annual third-party audits, the CQRP may at any time require an MTC CA
 > [!NOTE]
 > To promote issuance transparency and increase accountability, a future update to this policy is expected to require MTC CA Operators to publish privacy-preserving validation data describing the domain control validation relied upon for each issuance, bound to the corresponding issuance log entry.
 
-#### **2.7.2. Timely and Transparent Communications**
+#### 2.7.2. Timely and Transparent Communications
 
 The CQRP may request additional information from an MTC CA Operator to verify that the commitments and obligations outlined in this policy are being met, or when updates to policy requirements are being considered. To ensure timely resolution of compliance questions and swift evaluation of potential ecosystem risks, MTC CA Operators MUST provide the requested information within 14 calendar days unless specified otherwise.
 
-#### **2.7.3. Publicly Reporting on Incidents**
+#### 2.7.3. Publicly Reporting on Incidents
 
 If an MTC CA Operator fails to meet this policy's commitments (excluding the requirements detailed in Section 3. ("Minimum Requirements for Mirroring Operators"), which have their own notification process), it is considered a publicly reportable incident. A reportable incident includes, but is not limited to:
 
@@ -574,7 +581,7 @@ If an MTC CA Operator fails to meet this policy's commitments (excluding the req
 * failure to meet the availability requirements from this policy.  
 * any other situation that may impact the MTC CA's integrity, trustworthiness, or compatibility.
 
-##### **2.7.3.1. Incident Reports**
+##### 2.7.3.1. Incident Reports
 
 To maintain transparency and enable the CQRP and the broader community to independently evaluate the severity and systemic risks of an event, rather than relying solely on the operator's internal assessment, MTC CA Operators MUST publicly disclose and/or respond to incident reports, regardless of perceived impact. Reports MUST be submitted in accordance with the current version of the [CCADB Incident Reporting Guidelines](https://www.ccadb.org/cas/incident-report) format and timelines. The CQRP uses the information in the public disclosure as the basis for evaluating incidents.
 
@@ -589,7 +596,7 @@ Factors that are significant to the CQRP when evaluating incidents include, but 
 * past history by the MTC CA Operator in its incident handling and its follow-through on commitments, and,
 * the severity of the security impact of the incident.
 
-##### **2.7.3.2. Communicating with Chrome During Incidents**
+##### 2.7.3.2. Communicating with Chrome During Incidents
 
 The CQRP prioritizes and remains committed to promoting public disclosure and discussion of incidents, as they can affect the entire Internet, not just Chrome and its users. The CQRP’s sole responsibility when responding to incidents is upholding the safety and security of Chrome's users.
 
@@ -599,13 +606,13 @@ As standard practice, the CQRP does not:
 * advise on or approve an operator’s proposed or planned response to an incident; or  
 * offer guarantees of specific outcomes in response to the course of action deemed most appropriate by the operator.
 
-## **3. Minimum Requirements for Mirroring Operators**
+## 3. Minimum Requirements for Mirroring Operators
 
 To ensure the availability of Subscriber certificate information, MTC CA Operators MUST operate a Mirroring Cosigner usable by all other CA Cosigners included in Chrome’s [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json). This operational requirement contributes to a decentralized, highly available web of transparency.
 
-While reference implementations may distinguish between a "witness" (consistency verification) and a "mirror" (durable storage), a Chrome-recognized Mirroring Cosigner MUST perform both roles. It MUST verify log consistency prior to cosigning and MUST maintain public availability of the mirrored log data.
+While reference implementations may distinguish between a "witness" (consistency verification) and a "mirror" (durable storage), a Chrome-recognized Mirroring Cosigner MUST perform both functions: it MUST verify log consistency prior to cosigning and MUST maintain public availability of the mirrored log data.
 
-### **3.1. Mirroring Cosigner Key Generation and Use**
+### 3.1. Mirroring Cosigner Key Generation and Use
 
 Even during a planned key rotation coordinated under Section 3.4. ("Mirroring Cosigner Lifecycle and Rotation"), the CQRP will designate at most one Mirroring Cosigner Key per Mirroring Operator as `Usable` in [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json) at any given time. To ensure consistent interoperability, minimize bandwidth overhead, and optimize signature verification performance across all Chrome clients, Mirroring Cosigner Keys MUST be ML-DSA-44 (OID: 2.16.840.1.101.3.4.3.17) ([RFC 9881](https://www.rfc-editor.org/info/rfc9881)). Cosignatures MUST be generated and formatted in accordance with the tlog-cosignature [specification](https://c2sp.org/tlog-cosignature@v1.1.0).
 
@@ -615,28 +622,30 @@ Mirroring Cosigner Keys MUST be dedicated exclusively to cosigning issuance log 
 
 To facilitate a key rotation schedule, an individual Mirroring Cosigner Key SHOULD NOT be used for more than 1550 days (approximately 4 years).
 
-### **3.2. Mirroring Cosigner Operations**
+### 3.2. Mirroring Cosigner Operations
 
-#### **3.2.1. Technical Specifications**
+#### 3.2.1. Technical Specifications
 
-Mirroring Cosigners MUST strictly implement the API endpoints, cryptographic formats, and validation logic defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-07), the mtc-tlog [specification](https://c2sp.org/mtc-tlog@v0.1.0), the tlog-mirror [specification](https://c2sp.org/tlog-mirror@v0.1.0), and the tlog-cosignature [specification](https://c2sp.org/tlog-cosignature@v1.1.0).&nbsp;
+Mirroring Cosigners MUST strictly implement the API endpoints, cryptographic formats, and validation logic defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08), the mtc-tlog [specification](https://c2sp.org/mtc-tlog@v0.2.0), the tlog-mirror [specification](https://c2sp.org/tlog-mirror@v0.1.0), and the tlog-cosignature [specification](https://c2sp.org/tlog-cosignature@v1.1.0).
 
-#### **3.2.2. Log Discovery and Synchronization**
+While in the `Candidate`, `Qualified`, or `Usable` states described in Section 3.3. ("Mirroring Cosigner States"), Mirroring Cosigners MUST implement and serve the `sign-subtree` write endpoint defined in the tlog-mirror [specification](https://c2sp.org/tlog-mirror@v0.1.0) and the tlog-witness [specification](https://c2sp.org/tlog-witness@v1.1.0).
 
-Mirroring Cosigners MUST consume Chrome’s [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json) at least every 24 hours to ensure newly added CA Cosigners are promptly recognized and incorporated into their active mirroring configurations. Upon a CA Cosigner Key no longer being included in [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json), Mirroring Cosigners MAY stop mirroring the corresponding issuance log(s).
+#### 3.2.2. Log Discovery and Synchronization
 
-#### **3.2.3. Cosigning Timeliness**
+Mirroring Cosigners MUST regularly consume Chrome’s [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json) to ensure newly added or updated CA Cosigners are promptly recognized; operators SHOULD incorporate such changes into their active mirroring configurations within 24 hours of publication, and MUST do so within 72 hours of publication. Upon a CA Cosigner Key no longer being included in [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json), Mirroring Cosigners MAY stop mirroring the corresponding issuance log(s), but SHOULD NOT do so until the key has been absent for at least 7 consecutive days. This delay allows an erroneous removal to be corrected before it disrupts certificate issuance.
+
+#### 3.2.3. Cosigning Timeliness
 
 To ensure clients and monitors receive timely cryptographic proofs and to prevent the issuance of unobservable cosignatures, Mirroring Cosigners:
 
 * SHOULD ensure that the newly cosigned checkpoint, along with all supporting log tiles and entries necessary to cryptographically verify it, is available on their public endpoints immediately after cosignature issuance.  
 * MUST ensure that the cosigned checkpoint and all supporting log tiles and entries are available on their public endpoints within 10 minutes of cosignature issuance, and SHOULD consistently achieve availability within 5 minutes under normal operating conditions.
 
-#### **3.2.4. Data Retention and Log Pruning**
+#### 3.2.4. Data Retention and Log Pruning
 
 Mirroring Cosigners MUST NOT prune any log entry with a serial number greater than or equal to the `safe_to_prune_before` value published by Chrome in [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json). For capacity planning, operators SHOULD retain entries for at least 35 days after the end of the certificate's validity period. To guarantee that mirrors function as complete, highly available backups of the transparency ecosystem and do not create premature data unavailability, Mirroring Cosigners SHOULD NOT prune entries until the corresponding entries have been pruned from the corresponding issuance log, except that Mirroring Cosigners MAY independently prune any entry below `safe_to_prune_before` once 90 days have elapsed since the end of the certificate's validity period.
 
-#### **3.2.5. Service Availability and Reporting**
+#### 3.2.5. Service Availability and Reporting
 
 Mirroring Cosigners MUST maintain high availability for both read and write operations:
 
@@ -647,23 +656,23 @@ Any Planned Maintenance that will interrupt these services MUST be publicly anno
 
 Upon becoming aware of any event that results in a failure to meet either availability requirement, the Mirroring Operator MUST notify mtcs [at] chromium [dot] org within 1 calendar day. This initial notification SHOULD include a high-level description of the incident and an estimated timeline for service restoration. Following the resolution of such an incident, the Mirroring Operator MUST submit a post-mortem report to mtcs [at] chromium [dot] org within 14 calendar days of service being sufficiently restored. This report SHOULD outline the technical and procedural safeguards that failed and the mitigations enacted to prevent recurrence.
 
-#### **3.2.6. Log Consistency**
+#### 3.2.6. Log Consistency
 
 Mirroring Cosigners MUST strictly enforce append-only consistency for every mirrored issuance log. Generating a valid cosignature over an MTC CA log state that is cryptographically inconsistent with the Mirroring Cosigner's prior view of that log constitutes a critical operational failure by the Mirroring Cosigner. This failure to enforce append-only consistency will result in the mirror's transition to the `Frozen` state, and may result in the removal of the operator from Chrome's [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json).
 
 If a Mirroring Operator has credible evidence that an MTC CA Cosigner Key is compromised, is presenting a split-view, or is causing severe operational degradation (e.g., denial-of-service), the Mirroring Cosigner MAY temporarily suspend cosigning new checkpoints for that specific issuance log prior to the key's removal from [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json), provided the Mirroring Operator immediately notifies mtcs [at] chromium [dot] org with the supporting evidence and continues to serve read requests for previously mirrored data.
 
-### **3.3. Mirroring Cosigner States**
+### 3.3. Mirroring Cosigner States
 
 To safely introduce and retire Mirroring Cosigners without disrupting the broader ecosystem, Chrome recognizes the following distinct operational states. Only cosignatures from `Usable` or `Frozen` (if the cosignature was generated prior to the freeze point) Mirroring Cosigners count toward the minimum Chrome client trust requirements defined in Section 2.4.5. ("Criteria for Chrome Usability").
 
-* `Candidate`: The initial state of a Mirroring Cosigner that is under consideration to be included in the CQRS. To facilitate ecosystem discovery and compliance monitoring, `Candidate` Mirroring Cosigners are published in [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json) and [`cosigners.pem`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.pem), but are not yet distributed to Chrome clients. During this time, Mirroring Cosigners MUST be fully capable of cosigning and mirroring all MTC CAs included in the CQRS. `Candidate` cosignatures, whether embedded within a Standalone certificate or attached to a published landmark, do not contribute to Chrome client validation.
-* `Qualified`: The state of a Mirroring Cosigner that has successfully completed its minimum 30-calendar-day monitoring period and demonstrated adherence to all availability requirements. The Mirroring Cosigner’s state is updated in [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json) and its key and metadata have begun distribution to Chrome clients, but cannot yet be guaranteed to have propagated to all Chrome clients.
+* `Candidate`: The initial state of a Mirroring Cosigner that is under consideration to be included in the CQRS. To facilitate ecosystem discovery and compliance monitoring, `Candidate` Mirroring Cosigners are published in [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json) and [`cosigners.pem`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.pem), but are not yet distributed to Chrome clients. During this minimum 30-calendar-day period, Mirroring Cosigners MUST be fully capable of cosigning and mirroring all MTC CAs included in the CQRS. `Candidate` cosignatures, whether embedded within a Standalone certificate or attached to a published landmark, do not contribute to Chrome client validation.
+* `Qualified`: The state of a Mirroring Cosigner that has successfully completed its minimum 30-calendar-day Candidate monitoring period and demonstrated adherence to all availability requirements. The Mirroring Cosigner’s state is updated in [`cosigners.json`](https://www.gstatic.com/mtcs/cosigners/v1/cosigners.json) and its key and metadata have begun distribution to Chrome clients over a minimum 70-calendar-day propagation period, but cannot yet be guaranteed to have propagated to all Chrome clients.
 * `Usable`: The state of a Mirroring Cosigner that has been `Qualified` for at least 70 calendar days. Cosignatures from a `Usable` cosigner may be relied upon to satisfy the client validation requirements for both Standalone and Landmark-relative certificates.
-* `Frozen`: The state of a Mirroring Cosigner that is no longer actively generating new cosignatures or observing new MTC CAs, but continues to provide high-availability read access to mirrored logs. Cosignatures generated prior to the freeze point remain valid for Chrome client validation.
+* `Frozen`: The state of a Mirroring Cosigner that is no longer actively generating new cosignatures or observing new MTC CAs, but continues to provide high-availability read access to mirrored logs. Cosignatures generated prior to the freeze point remain valid for Chrome client validation. Absent a key compromise or other critical failure warranting immediate removal, a Mirroring Cosigner remains Frozen until all certificates relying upon its prior cosignatures have expired (see Section 3.4. ("Mirroring Cosigner Lifecycle and Rotation")).
 * `Removed`: The terminal state for a Mirroring Cosigner that is no longer trusted by Chrome. This may be due to the Mirroring Cosigner being shut down by the operator, violating this policy, suffering a catastrophic compromise, or other critical failure. Cosignatures from a `Removed` cosigner are immediately invalid and do not contribute to Chrome client validation, even if embedded within an otherwise valid Standalone certificate.
 
-### **3.4. Mirroring Cosigner Lifecycle and Rotation**
+### 3.4. Mirroring Cosigner Lifecycle and Rotation
 
 To ensure a seamless transition during planned retirement or replacement of Mirroring Cosigners and to minimize disruption to the ecosystem, Mirroring Operators MUST manage the lifecycle of their Mirroring Cosigner Keys in coordination with the CQRP.
 
@@ -682,7 +691,7 @@ During a planned key rotation, a Mirroring Operator MAY concurrently operate a r
 
 The CQRP reserves the right to request adjustments to proposed state transition or key rotation timelines, or require additional information, to ensure the continued security, transparency, and operational stability of the ecosystem. New Mirroring Cosigners can be submitted to the CQRP by following Section 2. ("Submission Process") of [Preparing and Applying for Inclusion](https://googlechrome.github.io/chromerootprogram/cqrp/apply/).
 
-## **References**
+## References
 
 Unless a specific revision or version tag is specified below, references to external specifications, standards, and requirements documents in this policy refer to the most recent published version, or any subsequent superseding release. Where a specific version of a specification is cited below, any transitive specifications it normatively references apply at the versions specified therein.
 
@@ -702,15 +711,17 @@ Unless a specific revision or version tag is specified below, references to exte
 
 [ACME Profiles Extension](https://datatracker.ietf.org/doc/draft-ietf-acme-profiles/), Internet-Draft: draft-ietf-acme-profiles. A. Gable.
 
-[Merkle Tree Certificates](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-07), Internet-Draft: draft-ietf-plants-merkle-tree-certs-07. D. Benjamin, D. O'Brien, B. E. Westerbaan.
+[Merkle Tree Certificates](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08), Internet-Draft: draft-ietf-plants-merkle-tree-certs-08. D. Benjamin, D. O'Brien, B. E. Westerbaan, L. Valenta, F. Valsorda.
 
-[Merkle Tree Certificates With Tiled Transparency Logs](https://c2sp.org/mtc-tlog@v0.1.0), Community Cryptography Specification Project: mtc-tlog@v0.1.0. A. Gable, D. Benjamin, J. DeBlasio, M. McPherrin.
+[Merkle Tree Certificates With Tiled Transparency Logs](https://c2sp.org/mtc-tlog@v0.2.0), Community Cryptography Specification Project: mtc-tlog@v0.2.0. A. Gable, D. Benjamin, J. DeBlasio, M. McPherrin.
 
 [Transparency Log Mirrors](https://c2sp.org/tlog-mirror@v0.1.0), Community Cryptography Specification Project: tlog-mirror@v0.1.0. A. Cutter, D. Benjamin, L. Valenta.
 
-[Tiled Transparency Logs](https://c2sp.org/tlog-tiles@v1.0.0), Community Cryptography Specification Project: tlog-tiles@v1.0.0. R. Cox, F. Valsorda.
+[Tiled Transparency Logs](https://c2sp.org/tlog-tiles@v1.0.0), Community Cryptography Specification Project: tlog-tiles@v1.0.0. A. Cutter, F. Valsorda, M. Hutchinson.
 
 [Transparency Log Cosignatures](https://c2sp.org/tlog-cosignature@v1.1.0), Community Cryptography Specification Project: tlog-cosignature@v1.1.0. A. Cutter, F. Valsorda, R. Dahlberg.
+
+[Transparency Log Witness Protocol](https://c2sp.org/tlog-witness@v1.1.0), Community Cryptography Specification Project: tlog-witness@v1.1.0. A. Cutter, F. Valsorda, R. Dahlberg.
 
 [Baseline Requirements](https://cabforum.org/baseline-requirements-documents/), CA/Browser Forum Baseline Requirements for the Issuance and Management of Publicly-Trusted TLS Server Certificates. CA/Browser Forum.
 
