@@ -19,7 +19,7 @@ This FAQ aims to provide clarity on the test and validation trust store.
 Yes. Beginning in [Chrome 150](https://chromestatus.com/feature/5174590524489728), Chrome supports ML-DSA in private PKI hierarchies, making it possible to test non-MTC post-quantum X.509 certificates locally or within enterprise environments.
 
 ### What is Chrome providing for testing?
-We are offering a dedicated MTC root store explicitly for the purposes of end-to-end testing and validation. This test root store will be delivered to Chrome clients, but not trusted for production use. Instead, Chrome clients can be individually configured to enable trust of MTCs from these specific test issuers. Chrome M152 is expected to have support for testing Standalone and Landmark-relative MTCs.
+We are offering a dedicated MTC root store explicitly for the purposes of end-to-end testing and validation. This test root store is delivered to Chrome clients, but not trusted for production use. Instead, Chrome clients can be individually configured to enable trust of MTCs from these specific test issuers. Chrome Canary (152 and higher) supports testing Standalone and Landmark-relative MTCs.
 
 Additionally, Chrome may monitor the logs included in this testing phase for availability and correctness, similar to how it currently monitors CT logs.
 
