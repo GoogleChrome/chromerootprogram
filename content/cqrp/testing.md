@@ -26,7 +26,7 @@ Additionally, Chrome may monitor the logs included in this testing phase for ava
 ### How can I request access to include my organization's cosigners in the testing root store and when will that access be provided?
 Organizations currently operating either traditional root CAs or CT logs included in Chrome can request the inclusion of testing cosigners by creating a new issue in the [Chromium Issue Tracker](https://issues.chromium.org/issues/new?component=2114629&template=2358664) (use the *New Test MTC CA Operator* template).
 
-Chrome will begin processing requests starting July 31, 2026, and aim to include these cosigner keys in the test root store within two weeks of reviewing the request. We will follow up on the issue tracker once the root store has been updated.
+Chrome began processing requests on July 31, 2026, and aims to include these cosigner keys in the test root store within two weeks of reviewing the request. We will follow up on the issue tracker once the root store has been updated.
 
 ### Do any test issuers allow the public to obtain experimental MTCs?
 Yes. The following test issuers offer experimental MTCs to the public. We will grow this list as more resources become available.
@@ -34,7 +34,7 @@ Yes. The following test issuers offer experimental MTCs to the public. We will g
 - TrustAsia: [https://acme.mtc-staging.trustasia.com/acme/v2/service](https://acme.mtc-staging.trustasia.com/acme/v2/service)
 
 ### How do I enable the testing root store in Chrome?
-The testing root store is only supported in Chrome 152 or later (currently Chrome Canary).
+The testing root store is only supported in the Canary channel in versions of Chrome 152 and higher.
 
 You can enable the experimental features using `chrome://flags`:
 
