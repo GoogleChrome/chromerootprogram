@@ -69,7 +69,7 @@ title: Chrome Quantum-resistant Root Program Policy, Version 1.0.0
 
 ## Introduction
 
-The Chrome Quantum-resistant Root Program (CQRP) establishes the minimum requirements for [Merkle Tree Certificate](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08) Certification Authorities (referred to as "MTC CAs") to be trusted by default in Chrome.
+The Chrome Quantum-resistant Root Program (CQRP) establishes the minimum requirements for [Merkle Tree Certificate](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-09) Certification Authorities (referred to as "MTC CAs") to be trusted by default in Chrome.
 
 As [announced](https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html) in February 2026, Chrome will not add traditional X.509 certificates containing post-quantum cryptography to the Chrome Root Store. Instead, the Chrome Quantum-resistant Root Store (CQRS) relies entirely on MTC CAs to decouple connection security strength from TLS handshake payload size while integrating transparency directly into the issuance process.
 
@@ -309,7 +309,7 @@ The subsections below detail the profile requirements for MTC CA Cosigner Certif
 
 ##### 2.4.3.1. MTC CA Cosigner Certificate Profile
 
-MTC CA Cosigner Certificates MUST conform to the MTC CA Certificate Profile defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08) and the mtc-tlog [specification](https://c2sp.org/mtc-tlog@v0.2.0). MTC CA Operators are exempt from the signature algorithm and key size restrictions specified in Section 6.1.5 ("Key Sizes and Algorithms") and Section 7.1.3 ("Algorithm Identifiers") of the Baseline Requirements when using the ML-DSA ([RFC 9881](https://www.rfc-editor.org/info/rfc9881)) keys permitted by this policy.
+MTC CA Cosigner Certificates MUST conform to the MTC CA Certificate Profile defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-09) and the mtc-tlog [specification](https://c2sp.org/mtc-tlog@v0.2.0). MTC CA Operators are exempt from the signature algorithm and key size restrictions specified in Section 6.1.5 ("Key Sizes and Algorithms") and Section 7.1.3 ("Algorithm Identifiers") of the Baseline Requirements when using the ML-DSA ([RFC 9881](https://www.rfc-editor.org/info/rfc9881)) keys permitted by this policy.
 
 In addition to the above listed specifications, these certificates MUST adhere to the following cryptographic constraints:
 
@@ -344,7 +344,7 @@ In addition to the above listed specifications, these certificates MUST adhere t
 
 ##### 2.4.3.2. Subscriber TLS Server Authentication Certificate Profile
 
-MTC CA Operators MUST provide Subscriber certificates in the Standalone and Landmark-relative formats, both derived from the same underlying `TBSCertificateLogEntry` and defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08).
+MTC CA Operators MUST provide Subscriber certificates in the Standalone and Landmark-relative formats, both derived from the same underlying `TBSCertificateLogEntry` and defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-09).
 
 For the purposes of this profile, MTC CA Operators are exempt from the serial number CSPRNG entropy requirements specified in Section 7.1.2.1 ("Serial Number") of the Baseline Requirements.
 
@@ -361,7 +361,7 @@ Except as modified above or where specified in the tables below, Subscriber cert
     <tr>
       <td><code>serialNumber</code></td>
       <td rowspan="4">
-        <p>MUST be defined in accordance with the MTC <a href="https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08">specification</a>.</p>
+        <p>MUST be defined in accordance with the MTC <a href="https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-09">specification</a>.</p>
         <p>In addition to the algorithms and key sizes permitted by the Baseline Requirements, MTC CA Operators MAY issue Subscriber certificates using ML-DSA keys. When an ML-DSA key is used, the CA MUST indicate the algorithm using one of the following identifiers:</p>
         <ul>
           <li>ML-DSA-44 (OID: <code>2.16.840.1.101.3.4.3.17</code>), or</li>
@@ -448,7 +448,7 @@ For the purposes of the test Web page requirement in Section 2.2 of the Baseline
 
 The MTC CA Operator MUST operate an issuance log that cryptographically binds all issued Subscriber certificates into a verifiable Merkle Tree and that MUST be made publicly available in accordance with the mtc-tlog [specification](https://c2sp.org/mtc-tlog@v0.2.0).
 
-To guarantee interoperability between MTC CAs, mirrors, monitors, and ACME clients across the ecosystem, the issuance log MUST strictly implement the API endpoints, cryptographic formats, and Merkle Tree structures defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08) and the tlog-tiles [specification](https://c2sp.org/tlog-tiles@v1.0.0).
+To guarantee interoperability between MTC CAs, mirrors, monitors, and ACME clients across the ecosystem, the issuance log MUST strictly implement the API endpoints, cryptographic formats, and Merkle Tree structures defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-09) and the tlog-tiles [specification](https://c2sp.org/tlog-tiles@v1.0.0).
 
 ##### 2.5.1.2. Issuance Log Mirroring and Continuity
 
@@ -629,7 +629,7 @@ To facilitate a key rotation schedule, an individual Mirroring Cosigner Key SHOU
 
 #### 3.2.1. Technical Specifications
 
-Mirroring Cosigners MUST strictly implement the API endpoints, cryptographic formats, and validation logic defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08), the mtc-tlog [specification](https://c2sp.org/mtc-tlog@v0.2.0), the tlog-mirror [specification](https://c2sp.org/tlog-mirror@v0.1.0), and the tlog-cosignature [specification](https://c2sp.org/tlog-cosignature@v1.1.0).
+Mirroring Cosigners MUST strictly implement the API endpoints, cryptographic formats, and validation logic defined in the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-09), the mtc-tlog [specification](https://c2sp.org/mtc-tlog@v0.2.0), the tlog-mirror [specification](https://c2sp.org/tlog-mirror@v0.1.0), and the tlog-cosignature [specification](https://c2sp.org/tlog-cosignature@v1.1.0).
 
 While in the `Candidate`, `Qualified`, or `Usable` states described in Section 3.3. ("Mirroring Cosigner States"), Mirroring Cosigners MUST implement and serve the `sign-subtree` write endpoint defined in the tlog-mirror [specification](https://c2sp.org/tlog-mirror@v0.1.0) and the tlog-witness [specification](https://c2sp.org/tlog-witness@v1.1.0).
 
@@ -714,7 +714,7 @@ Unless a specific revision or version tag is specified below, references to exte
 
 [ACME Profiles Extension](https://datatracker.ietf.org/doc/draft-ietf-acme-profiles/), Internet-Draft: draft-ietf-acme-profiles. A. Gable.
 
-[Merkle Tree Certificates](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08), Internet-Draft: draft-ietf-plants-merkle-tree-certs-08. D. Benjamin, D. O'Brien, B. E. Westerbaan, L. Valenta, F. Valsorda.
+[Merkle Tree Certificates](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-09), Internet-Draft: draft-ietf-plants-merkle-tree-certs-09. D. Benjamin, D. O'Brien, B. E. Westerbaan, L. Valenta, F. Valsorda.
 
 [Merkle Tree Certificates With Tiled Transparency Logs](https://c2sp.org/mtc-tlog@v0.2.0), Community Cryptography Specification Project: mtc-tlog@v0.2.0. A. Gable, D. Benjamin, J. DeBlasio, M. McPherrin.
 
