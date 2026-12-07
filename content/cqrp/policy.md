@@ -340,7 +340,7 @@ In addition to the above listed specifications, these certificates MUST adhere t
 
 | Extension | Presence | Critical | Description |
 | :---- | :---- | :---- | :---- |
-| `keyUsage` | MUST | YES | MUST be defined in accordance with the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-08). `cRLSign` MUST also be present. |
+| `keyUsage` | MUST | YES | MUST be defined in accordance with the MTC [specification](https://datatracker.ietf.org/doc/html/draft-ietf-plants-merkle-tree-certs-09). `cRLSign` MUST also be present. |
 
 ##### 2.4.3.2. Subscriber TLS Server Authentication Certificate Profile
 
