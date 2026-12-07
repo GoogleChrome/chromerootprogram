@@ -3,7 +3,7 @@ title: Chrome Quantum-resistant Root Program - Testing Instructions
 ---
 # Testing Instructions
 
-## Last updated: 2026-12-04
+## Last updated: 2026-12-07
 
 As [announced](https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/) in February 2026, Chrome will not add traditional X.509 certificates containing post-quantum cryptography to its root store. Instead, Chrome will rely on Merkle Tree Certificates (MTCs) to mitigate the impact of post-quantum key and signature size increases while integrating transparency directly into the issuance process.
 
@@ -31,7 +31,8 @@ Chrome began processing requests on July 31, 2026, and aims to include these cos
 ### Do any test issuers allow the public to obtain experimental MTCs?
 Yes. The following test issuers offer experimental MTCs to the public. We will grow this list as more resources become available.
 
-- TrustAsia: [https://acme.mtc-staging.trustasia.com/acme/v2/service](https://acme.mtc-staging.trustasia.com/acme/v2/service)
+- **TrustAsia**: [https://acme.mtc-staging.trustasia.com/acme/v2/service](https://acme.mtc-staging.trustasia.com/acme/v2/service)
+- **DigiCert**: [https://sandbox.mtc.digicert.dev/](https://sandbox.mtc.digicert.dev/)
 
 ### How do I enable the testing root store in Chrome?
 The testing root store is only supported in the Canary channel in versions of Chrome 152 and higher.
