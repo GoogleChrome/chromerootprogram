@@ -2,12 +2,12 @@
 
 ## 
 
-*\> \[\!IMPORTANT\]*  
-*\> The contents of this page reflect draft guidance that the Chrome Quantum-resistant Root Program (CQRP) is finalizing. This draft is not final, is not in effect, and does not modify the CQRP Policy. It is being posted publicly only to solicit feedback, and it may change before a final version is published.*  
-*\>*  
-*\> Feedback can be sent to chrome-quantum-resistant-root-program \[at\] google \[dot\] com.*  
-*\>*  
-*\> This draft was last updated on December 18, 2026\.*
+> [!IMPORTANT]
+> The contents of this page reflect draft guidance that the Chrome Quantum-resistant Root Program (CQRP) is finalizing. This draft is not final, is not in effect, and does not modify the CQRP Policy. It is being posted publicly only to solicit feedback, and it may change before a final version is published.
+>
+> Feedback can be sent to chrome-quantum-resistant-root-program [at] google [dot] com.
+>
+> This draft was last updated on December 18, 2026.
 
 ## **Purpose**
 
